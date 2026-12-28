@@ -106,22 +106,18 @@ package AAA.Strings with Preelaborate is
 
    Empty_Vector : constant Vector;
 
-   function Append (V : Vector;
-                    S : String) return Vector;
-   --  Returns a copy of V with S appended at the end
-
-   function Append (L, R : Vector) return Vector;
-   --  Append R at the end of L.
+   --  In Ada 2022, the operators of the standard vectors are Nonblocking, and
+   --  so must be the ones overriding them (RM 9.5). Hence, these can't call or
+   --  rename other subprograms in this package, as those allow blocking. We
+   --  can't mark those as Nonblocking because GNAT doesn't know the aspect.
 
    overriding
    function "&" (V : Vector;
-                 S : String) return Vector
-                 renames Append;
+                 S : String) return Vector;
 
    overriding
    function "&" (L : Vector;
-                 R : Vector) return Vector
-                 renames Append;
+                 R : Vector) return Vector;
 
    overriding
    function "&" (L : String;
@@ -130,6 +126,15 @@ package AAA.Strings with Preelaborate is
    overriding
    function "=" (L : Vector;
                  R : Vector) return Boolean;
+
+   function Append (V : Vector;
+                    S : String) return Vector
+                    renames "&";
+   --  Returns a copy of V with S appended at the end
+
+   function Append (L, R : Vector) return Vector
+                    renames "&";
+   --  Append R at the end of L.
 
    procedure Append_Line (V : in out Vector;
                           S : String;
@@ -218,11 +223,6 @@ package AAA.Strings with Preelaborate is
    --  +++ <B_Name>
 
 private
-
-   overriding
-   function "&" (L : String;
-                 R : Vector) return Vector
-   is (To_Vector (L) & R);
 
    function Contains (Full : String; Sub : String) return Boolean
    is (for some I in Full'Range =>

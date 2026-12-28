@@ -7,28 +7,44 @@ with GNAT.Case_Util;
 
 package body AAA.Strings is
 
-   ------------
-   -- Append --
-   ------------
+   ---------
+   -- "&" --
+   ---------
 
-   function Append (V : Vector;
-                    S : String) return Vector is
+   overriding
+   function "&" (V : Vector;
+                 S : String) return Vector is
    begin
       return R : Vector := V do
          R.Append (S);
       end return;
-   end Append;
+   end "&";
 
-   ------------
-   -- Append --
-   ------------
+   ---------
+   -- "&" --
+   ---------
 
-   function Append (L, R : Vector) return Vector is
+   overriding
+   function "&" (L : Vector;
+                 R : Vector) return Vector is
    begin
       return Result : Vector := L do
          Result.Append (R);
       end return;
-   end Append;
+   end "&";
+
+   ---------
+   -- "&" --
+   ---------
+
+   overriding
+   function "&" (L : String;
+                 R : Vector) return Vector is
+   begin
+      return Result : Vector := R do
+         Result.Prepend (L);
+      end return;
+   end "&";
 
    ---------
    -- "=" --
@@ -38,8 +54,9 @@ package body AAA.Strings is
    function "=" (L : Vector;
                  R : Vector) return Boolean
    is
+      use type Ada.Containers.Count_Type;
    begin
-      if L.Count /= R.Count then
+      if L.Length /= R.Length then
          return False;
       end if;
 
