@@ -174,10 +174,16 @@ package AAA.Strings with Preelaborate is
 
    procedure Prepend (V : in out Vector; S : Set'Class);
 
-   function Slice (V : Vector; First, Last : Integer) return Vector;
+   function Slice (V     : Vector;
+                   First : Positive;
+                   Last  : Vectors.Extended_Index)
+                   return Vector;
+   --  Return elements in First .. Last; empty if Last < First. The first Ada
+   --  2022 amendment adds a Slice to the standard vectors that this one would
+   --  override, so the parameter subtypes must be the same as in there.
 
    function Up_To (V : Vector; Pos : Integer) return Vector
-   is (V.Slice (V.First_Index, Pos));
+   is (V.Slice (V.First_Index, Integer'Max (Pos, Vectors.No_Index)));
 
    function From (V : Vector; Pos : Integer) return Vector
    is (V.Slice (Pos, V.Last_Index));

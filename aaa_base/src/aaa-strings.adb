@@ -341,12 +341,13 @@ package body AAA.Strings is
    -- Slice --
    -----------
 
-   function Slice (V : Vector; First, Last : Integer) return Vector is
+   function Slice (V     : Vector;
+                   First : Positive;
+                   Last  : Vectors.Extended_Index)
+                   return Vector is
    begin
       if Last < First then
          return Empty_Vector;
-      elsif First < V.First_Index then
-         raise Constraint_Error with "First < V'First";
       elsif Last > V.Last_Index then
          raise Constraint_Error with "Last > V'Last";
       end if;
